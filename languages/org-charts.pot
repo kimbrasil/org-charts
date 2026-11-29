@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+
+msgid "Org Charts"
+msgstr "Organogramas"
+
+msgid "Org Chart"
+msgstr "Organograma"
+
+msgid "All Org Charts"
+msgstr "Todos os Organogramas"
+
+msgid "Add New Org Chart"
+msgstr "Adicionar Novo Organograma"
+
+msgid "Add New"
+msgstr "Adicionar Novo"
+
+msgid "New Org Chart"
+msgstr "Novo Organograma"
+
+msgid "Edit Org Chart"
+msgstr "Editar Organograma"
+
+msgid "Update Org Chart"
+msgstr "Atualizar Organograma"
+
+msgid "View Org Chart"
+msgstr "Ver Organograma"
+
+msgid "Search Org Charts"
+msgstr "Pesquisar Organogramas"
+
+msgid "Not found"
+msgstr "Não encontrado"
+
+msgid "Not found in Trash"
+msgstr "Não encontrado na lixeira"
+
+msgid "How to Use"
+msgstr "Como Usar"
+
+msgid "Organizational Chart Builder"
+msgstr "Construtor de Gráfico Organizacional"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Add Root Node"
+msgstr "Adicionar Nó Raiz"
+
+msgid "Use the icons on each box to edit, add a child or delete."
+msgstr "Use os ícones de cada caixa para editar, adicionar um filho ou excluir."
+
+msgid "Supported HTML in title/subtitle: <strong>, <em>, <br>, <a>, <span>, <b>, <i>"
+msgstr "HTML suportado no título/subtítulo: <strong>, <em>, <br>, <a>, <span>, <b>, <i>"
+
+msgid "Copy shortcode"
+msgstr "Copiar shortcode"
+
+msgid "Copied!"
+msgstr "Copiado!"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "(Copy)"
+msgstr "(Cópia)"
+
+msgid "Add Node"
+msgstr "Adicionar Nó"
+
+msgid "Edit Node"
+msgstr "Editar Nó"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Subtitle / Description"
+msgstr "Subtítulo / Descrição"
+
+msgid "Background Color"
+msgstr "Cor de Fundo"
+
+msgid "Text Color"
+msgstr "Cor do Texto"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Save"
+msgstr "Salvar"
+
+msgid "Please enter a title for the node."
+msgstr "Por favor, insira um título para o nó."
+
+msgid "Are you sure you want to delete this node?"
+msgstr "Tem certeza de que deseja excluir este nó?"
+
+msgid "Chart not found."
+msgstr "Organograma não encontrado."
+
+msgid "This chart has no nodes yet."
+msgstr "Este organograma ainda não possui nós."

@@ -1,0 +1,588 @@
+/* ==========================================================================
+   Org Charts — Unified DIV Boxes + Real-Time Vector SVG Canvas (v2.3.0)
+   100% isolated inside Shadow DOM. Same DIV + SVG engine on Desktop & Mobile.
+   ========================================================================== */
+
+:host {
+    all: initial;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--orgchart-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif);
+    color: #1d2327;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+}
+
+:host(.is-fullscreen) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    z-index: 999999 !important;
+    background: #ffffff !important;
+    overflow: auto !important;
+    box-sizing: border-box !important;
+}
+
+:host(:fullscreen) {
+    background: #ffffff !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: auto !important;
+}
+
+.wporgchart-container {
+    --connector: #b8bcc2;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 8px;
+    overflow: hidden;
+}
+
+.wporgchart-container * {
+    box-sizing: border-box;
+}
+
+/* Canvas Viewport */
+.wporgchart-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.wporgchart-stage {
+    position: relative;
+    transform-origin: top left;
+}
+
+/* Interactive grid background in admin editor */
+.wporgchart-container.is-interactive .wporgchart-viewport {
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    overflow: auto;
+    max-height: 680px;
+}
+
+/* Real-time SVG connector layer */
+.wporgchart-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+}
+
+.wporgchart-svg path {
+    fill: none;
+    stroke: var(--connector);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Nodes layer */
+.wporgchart-nodes-layer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+/* Individual Box DIV / A */
+.wporgchart-box {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    text-decoration: none;
+    color: inherit;
+    user-select: text;
+}
+
+/* Shape variations */
+.wporgchart-box.shape-square,
+.wporgchart-box.shape-square .wporgchart-box-body {
+    border-radius: 0;
+}
+
+.wporgchart-box.shape-pill,
+.wporgchart-box.shape-pill .wporgchart-box-body {
+    border-radius: 999px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Tab top badge does not cast outer box shadow on empty corners */
+.wporgchart-box.has-top.top-tab {
+    box-shadow: none;
+}
+
+.wporgchart-box.has-top.top-tab .wporgchart-box-body {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+a.wporgchart-box.has-link {
+    cursor: pointer;
+}
+
+a.wporgchart-box.has-link:hover {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+a.wporgchart-box.has-link:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.wporgchart-container.is-interactive .wporgchart-box {
+    cursor: grab;
+    user-select: none;
+}
+
+.wporgchart-container.is-interactive .wporgchart-box:hover {
+    box-shadow: 0 4px 12px rgba(34, 113, 177, 0.35);
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+.wporgchart-container.is-interactive .wporgchart-box.is-dragging {
+    cursor: grabbing;
+    z-index: 50;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    outline: 2px solid #135e96;
+}
+
+.wporgchart-box.is-custom-pos::after {
+    content: "";
+    display: none;
+}
+
+.wporgchart-container.is-interactive .wporgchart-box.is-custom-pos::after {
+    content: "📌";
+    display: block;
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 11px;
+    line-height: 1;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.wporgchart-box-top {
+    padding: 5px 12px;
+    border-radius: 8px 8px 0 0;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
+}
+
+/* Centered narrow tab badge (PRA/UFMG style) */
+.wporgchart-box.top-tab .wporgchart-box-top {
+    align-self: center;
+    min-width: 44px;
+    max-width: 72%;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: -10px;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+}
+
+.wporgchart-box-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.25;
+    flex: 1 1 auto;
+}
+
+.wporgchart-box.has-top.top-tab .wporgchart-box-body {
+    padding-top: 16px;
+}
+
+.wporgchart-box.has-top.top-full .wporgchart-box-body {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.wporgchart-box-title {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.wporgchart-box-subtitle {
+    font-size: 11px;
+    opacity: 0.92;
+}
+
+.wporgchart-box-body a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* Compact styling for lateral staff boxes */
+.wporgchart-box.role-staff .wporgchart-box-body {
+    padding: 6px 10px;
+}
+
+.wporgchart-box.role-staff .wporgchart-box-title {
+    font-size: 12px;
+}
+
+.wporgchart-box.role-staff .wporgchart-box-subtitle {
+    font-size: 10px;
+}
+
+/* Vertical-list & Mobile-mode child boxes align left */
+.wporgchart-box.in-vertical-list .wporgchart-box-body,
+.wporgchart-container.is-mobile .wporgchart-box-body {
+    align-items: flex-start;
+    text-align: left;
+    padding: 8px 12px;
+}
+
+/* Keyboard focus ring for all interactive boxes */
+.wporgchart-box:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+    z-index: 20;
+}
+
+/* Collapse / Expand toggle button */
+.wporgchart-toggle {
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    transform: translateX(-50%);
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1.5px solid #94a3b8;
+    background: #ffffff;
+    color: #1d2327;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    z-index: 12;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.wporgchart-toggle:hover {
+    background: #f0f6fc;
+    border-color: #2271b1;
+    color: #135e96;
+}
+
+.wporgchart-toggle:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.wporgchart-box.is-collapsed .wporgchart-toggle {
+    background: #2271b1;
+    border-color: #135e96;
+    color: #ffffff;
+}
+
+/* Search & highlight states */
+.wporgchart-box.wporgchart-dimmed {
+    opacity: 0.3;
+    transition: opacity 0.18s ease;
+}
+
+.wporgchart-box.wporgchart-highlight,
+.wporgchart-box.orgchart-highlight {
+    opacity: 1;
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+    z-index: 15;
+}
+
+.wporgchart-box.wporgchart-highlight-active {
+    outline: 4px solid #d97706;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28);
+    z-index: 25;
+}
+
+/* Frontend Toolbar */
+.wporgchart-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+}
+
+.wporgchart-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.wporgchart-search-group {
+    flex: 1 1 220px;
+}
+
+.wporgchart-search-input {
+    flex: 1 1 160px;
+    min-width: 140px;
+    max-width: 300px;
+    padding: 5px 10px;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #ffffff;
+    color: #1d2327;
+}
+
+.wporgchart-search-input:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 0;
+    border-color: #2271b1;
+}
+
+.wporgchart-search-status {
+    font-size: 12px;
+    color: #50575e;
+    white-space: nowrap;
+}
+
+.wporgchart-btn {
+    padding: 5px 10px;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1d2327;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.wporgchart-btn:hover:not(:disabled) {
+    background: #f0f6fc;
+    border-color: #2271b1;
+    color: #135e96;
+}
+
+.wporgchart-btn:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+.wporgchart-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Institutional theme connector & high-contrast polish */
+.wporgchart-container.theme-academic {
+    --connector: #94a3b8;
+}
+
+.wporgchart-container.theme-government {
+    --connector: #64748b;
+}
+
+.wporgchart-container.theme-neutral {
+    --connector: #94a3b8;
+}
+
+.wporgchart-container.theme-contrast {
+    --connector: #000000;
+}
+
+.wporgchart-container.theme-contrast .wporgchart-svg path {
+    stroke-width: 2.5;
+}
+
+.wporgchart-container.theme-contrast .wporgchart-box-body {
+    border: 2px solid #000000 !important;
+}
+
+.wporgchart-container.theme-contrast .wporgchart-box-top {
+    color: #000000;
+    border: 1.5px solid #000000;
+}
+
+/* Version & effective date footer */
+.wporgchart-meta-footer {
+    margin-top: 10px;
+    text-align: right;
+    font-size: 11.5px;
+    color: #646970;
+}
+
+/* Screen-reader only semantic hierarchy */
+.wporgchart-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Fullscreen mode */
+.wporgchart-container.is-fullscreen {
+    min-height: 100vh;
+    padding: 16px 20px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.wporgchart-container:fullscreen {
+    background: #ffffff !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: auto !important;
+    padding: 16px 20px !important;
+    box-sizing: border-box !important;
+}
+
+.wporgchart-container.is-fullscreen .wporgchart-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.wporgchart-container.is-fullscreen .wporgchart-viewport {
+    overflow: auto !important;
+    height: calc(100vh - 80px) !important;
+    max-height: calc(100vh - 80px) !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wporgchart-btn-fullscreen {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.wporgchart-btn-fullscreen .wporgchart-btn-svg {
+    display: inline-block;
+    vertical-align: middle;
+    width: 13px;
+    height: 13px;
+}
+
+.wporgchart-fullscreen-group {
+    margin-left: auto;
+}
+
+.wporgchart-btn-fullscreen.is-active {
+    background: #f0f6fc;
+    border-color: #2271b1;
+    color: #135e96;
+    font-weight: 600;
+}
+
+/* Destaca o botao Visualizar Organograma no padrao mobile */
+.wporgchart-container.is-mobile .wporgchart-btn-fullscreen:not(.is-active) {
+    background: #2271b1;
+    color: #ffffff;
+    border-color: #135e96;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(34, 113, 177, 0.35);
+}
+
+.wporgchart-container.is-mobile .wporgchart-btn-fullscreen:not(.is-active):hover {
+    background: #135e96;
+    color: #ffffff;
+}
+
+/* Export group: escondido no modo embutido caso nao habilitado, mas sempre visivel na visualizacao de tela cheia */
+.wporgchart-export-fullscreen-only {
+    display: none !important;
+}
+
+.wporgchart-container.is-fullscreen .wporgchart-export-fullscreen-only {
+    display: flex !important;
+}
+
+/* Prevent document body scroll during fallback fullscreen */
+body.wporgchart-body-fullscreen {
+    overflow: hidden !important;
+}
+
+/* Print optimization */
+@media print {
+    .wporgchart-container {
+        padding: 0;
+        overflow: visible;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .wporgchart-toolbar,
+    .wporgchart-toggle,
+    .wporgchart-sr-only {
+        display: none !important;
+    }
+
+    .wporgchart-viewport {
+        overflow: visible !important;
+        height: auto !important;
+    }
+
+    .wporgchart-box {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
