@@ -1,30 +1,32 @@
-# Organogramas
+# Organogramas Plugin
 
-**Descrição:** Crie e exiba organogramas interativos e responsivos (DIV + conectores SVG em tempo real + arrastar e soltar livre) via shortcodes.
+**Description:** Create and display interactive, responsive organizational charts (DIV + real-time SVG connectors + free drag-and-drop) via shortcodes.
 
-**Versão:** 2.3.4
-**Autor:** Bruno Bicalho - UFMG
-**Licença:** GPL-2.0+
+**Version:** 2.3.4
+**Author:** Bruno Bicalho - UFMG
+**License:** GPL-2.0+
 
-## Funcionalidades
-* Organogramas interativos e responsivos.
-* Conectores SVG em tempo real.
-* Funcionalidade de arrastar e soltar livre.
-* Integração via shortcodes do WordPress.
+## Features
+* Interactive and responsive organizational charts.
+* Real-time SVG connectors.
+* Free drag-and-drop functionality.
+* Integration via WordPress shortcodes.
 
-## Instalação
-Este é um plugin do WordPress. Coloque o diretório `org-charts` na pasta de plugins do WordPress.
+## Installation
+This is a WordPress plugin. Place the `org-charts` directory in your WordPress plugins folder.
 
-## Uso
-Use o shortcode do plugin no conteúdo do WordPress para exibir um organograma.
+## Usage
+Use the plugin's shortcode within your WordPress content to display an organizational chart.
 
-## Estrutura do Projeto
-O projeto inclui os seguintes componentes principais:
-- `org-charts.php`: Arquivo principal do plugin e bootstrap.
-- `assets/`: Contém CSS (`admin.css`, `public.css`) e JavaScript (`admin.js`, `public.js`) para estilo e interatividade.
-- `includes/`: Contém lógica central, como `class-orgcharts-csv.php` para manipulação de dados CSV.
-- `templates/`: Contém arquivos de template como `admin-page.php` para a interface de administração.
-- `languages/`: Arquivos de tradução (`.mo`, `.po`, `.pot`).
+## Project Structure
+The project includes the following main components:
+- `org-charts.php`: Main plugin file and bootstrap.
+- `assets/`: Contains CSS (`admin.css`, `public.css`) and JavaScript (`admin.js`, `public.js`) for styling and interactivity.
+- `includes/`: Contains core logic, such as `class-orgcharts-csv.php` for CSV data handling.
+- `templates/`: Contains template files like `admin-page.php` for the admin interface.
+- `languages/`: Translation files (`.mo`, `.po`, `.pot`).
 
-## Contribuição
-Contribuições são bem-vindas. Consulte a licença para detalhes de uso.
+## Contributing
+Contributions are welcome. Please refer to the license for details on usage.
+
+[View the main plugin file](/home/kimbrasil/coding/org-charts/org-charts.php)
